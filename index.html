@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web App - Ikkita Tugma</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center;
+            width: 300px;
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+        
+        button {
+            font-size: 18px;
+            padding: 12px 30px;
+            margin: 10px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+        }
+        
+        #btnYes {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        #btnYes:hover {
+            background-color: #218838;
+        }
+        
+        #btnNo {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        #btnNo:hover {
+            background-color: #c82333;
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            color: #333;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>📋 Ikkita Tugma</h2>
+        <p>Quyidagi tugmalardan birini bosing:</p>
+        
+        <!-- IKKITA TUGMA -->
+        <button id="btnYes" onclick="sendToBot('✅ Ha')">✅ Ha</button>
+        <button id="btnNo" onclick="sendToBot('❌ Yo\'q')">❌ Yo'q</button>
+        
+        <div class="result" id="result">
+            Javobingiz kutilmoqda...
+        </div>
+    </div>
+
+    <script>
+        function sendToBot(choice) {
+            // 1. Ekranda ko'rsatish
+            document.getElementById('result').innerHTML = 
+                '✅ Siz tanladingiz: <strong>' + choice + '</strong>';
+            
+            // 2. Telegram botga yuborish (agar Telegram ichida ishlayotgan bo'lsa)
+            if (window.TelegramWebApp) {
+                window.TelegramWebApp.sendData(choice);
+                window.TelegramWebApp.close();
+            } else {
+                console.log('Web App Telegram ichida emas');
+                alert('Tanlovingiz: ' + choice);
+            }
+        }
+    </script>
+</body>
+</html>
